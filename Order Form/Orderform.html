@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sukhas Jewels — Custom Jewellery Order Form</title>
+
+  <!-- Elegant fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#060606;
+      --bg1:#0b0b0c;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.085);
+      --stroke: rgba(255,255,255,.14);
+
+      --gold:#d6b25e;
+      --gold2:#f3dc8f;
+      --ink:#0a0a0a;
+      --text: rgba(255,255,255,.88);
+      --muted: rgba(255,255,255,.65);
+      --shadow: 0 22px 60px rgba(0,0,0,.55);
+
+      --radius: 18px;
+      --radius2: 26px;
+
+      --focus: 0 0 0 4px rgba(214,178,94,.22);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(214,178,94,.18), transparent 60%),
+        radial-gradient(900px 600px at 85% 25%, rgba(243,220,143,.10), transparent 55%),
+        radial-gradient(800px 600px at 55% 95%, rgba(214,178,94,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    /* Subtle luxury pattern */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.05) 0 1px, transparent 1px 60px),
+        linear-gradient(45deg, rgba(255,255,255,.03) 0 1px, transparent 1px 60px);
+      background-size:60px 60px;
+      opacity:.20;
+      pointer-events:none;
+      mask-image: radial-gradient(circle at 30% 10%, black 20%, transparent 70%);
+    }
+
+    a{color:inherit}
+    .container{
+      width:min(1100px, 92vw);
+      margin:0 auto;
+      padding: 22px 0 56px;
+    }
+
+    /* Header */
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(0,0,0,.70), rgba(0,0,0,.28));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .header-inner{
+      width:min(1100px, 92vw);
+      margin:0 auto;
+      padding: 14px 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+    .logo{
+    width:70px;
+    height:70px;
+    border-radius:18px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    border:1px solid rgba(214,178,94,.35);
+    box-shadow:0 10px 25px rgba(0,0,0,.5);
+}
+
+.logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+    .logo svg{filter: drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+    .brand h1{
+      margin:0;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      letter-spacing: .5px;
+      font-size: clamp(18px, 2.2vw, 24px);
+      line-height:1.05;
+    }
+    .brand small{
+      display:block;
+      margin-top:2px;
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing:.2px;
+      font-size: 12px;
+    }
+
+    .header-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.82);
+      text-decoration:none;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      background: rgba(214,178,94,.10);
+      border-color: rgba(214,178,94,.35);
+    }
+    .pill svg{width:18px;height:18px}
+
+    /* Main hero */
+    .hero{
+      padding: 26px 0 14px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+    @media (max-width: 860px){
+      .hero{grid-template-columns: 1fr}
+    }
+    .hero-card{
+      border-radius: var(--radius2);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      padding: 18px 18px;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter: blur(16px);
+      animation: floatIn .7s ease both;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(500px 220px at 20% 0%, rgba(214,178,94,.22), transparent 60%),
+                  radial-gradient(520px 260px at 85% 20%, rgba(243,220,143,.12), transparent 70%);
+      pointer-events:none;
+      opacity:.85;
+    }
+    .hero-card > *{position:relative}
+    .hero-title{
+      margin:0 0 6px;
+      font-family:"Playfair Display", serif;
+      font-weight:700;
+      letter-spacing:.2px;
+      font-size: clamp(22px, 3vw, 34px);
+    }
+    .hero-sub{
+      margin:0;
+      color: var(--muted);
+      max-width: 60ch;
+      line-height:1.7;
+    }
+    .hero-badges{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .badge{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(214,178,94,.28);
+      background: rgba(214,178,94,.10);
+      color: rgba(255,255,255,.86);
+      font-size:12px;
+      letter-spacing:.2px;
+    }
+
+    /* Form card */
+    .form-card{
+      border-radius: var(--radius2);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      overflow:hidden;
+      animation: floatIn .9s ease .05s both;
+    }
+    .form-head{
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:14px;
+    }
+    .form-head h2{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-weight: 700;
+      letter-spacing:.2px;
+      font-size: 22px;
+    }
+    .form-head p{
+      margin:6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height:1.55;
+    }
+    .shine{
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      border:1px solid rgba(214,178,94,.30);
+      background:
+        radial-gradient(circle at 35% 30%, rgba(243,220,143,.9), rgba(214,178,94,.4) 50%, rgba(255,255,255,.05) 70%);
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+      flex: 0 0 auto;
+      position:relative;
+      overflow:hidden;
+    }
+    .shine::after{
+      content:"";
+      position:absolute;
+      inset:-30px;
+      background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,.25) 50%, transparent 60%);
+      transform: translateX(-40%) rotate(20deg);
+      animation: sweep 3.8s ease-in-out infinite;
+      opacity:.55;
+    }
+
+    form{
+      padding: 18px;
+      display:grid;
+      gap: 16px;
+    }
+    fieldset{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(255,255,255,.035);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+    fieldset:hover{
+      transform: translateY(-1px);
+      border-color: rgba(214,178,94,.22);
+      background: rgba(214,178,94,.05);
+    }
+    legend{
+      padding: 0 10px;
+      color: rgba(255,255,255,.88);
+      font-weight: 600;
+      letter-spacing:.2px;
+      font-size: 13px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .col-12{grid-column: span 12}
+    .col-8{grid-column: span 8}
+    .col-6{grid-column: span 6}
+    .col-4{grid-column: span 4}
+    .col-3{grid-column: span 3}
+    @media (max-width: 860px){
+      .col-8,.col-6,.col-4,.col-3{grid-column: span 12}
+    }
+
+    label{
+      display:block;
+      font-size: 12px;
+      color: rgba(255,255,255,.78);
+      margin: 0 0 6px;
+      letter-spacing:.15px;
+    }
+    .control{
+      width:100%;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      padding: 11px 12px;
+      outline:none;
+      transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease, background .2s ease;
+    }
+    .control::placeholder{color: rgba(255,255,255,.38)}
+    .control:focus{
+      border-color: rgba(214,178,94,.55);
+      box-shadow: var(--focus);
+      background: rgba(0,0,0,.32);
+    }
+
+    textarea.control{min-height: 92px; resize: vertical}
+    select.control{appearance:none; background-image:
+      linear-gradient(45deg, transparent 50%, rgba(214,178,94,.9) 50%),
+      linear-gradient(135deg, rgba(214,178,94,.9) 50%, transparent 50%);
+      background-position:
+        calc(100% - 18px) calc(50% - 4px),
+        calc(100% - 12px) calc(50% - 4px);
+      background-size:6px 6px, 6px 6px;
+      background-repeat:no-repeat;
+      padding-right: 34px;
+    }
+    input[type="file"].control{
+      padding: 10px 12px;
+    }
+
+    .unit{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .unit .tag{
+      padding: 9px 10px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.82);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 860px){ .two{grid-template-columns: 1fr} }
+
+    .color-preview{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .swatch{
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.25);
+      box-shadow: 0 10px 20px rgba(0,0,0,.35);
+      background: linear-gradient(145deg, #d6b25e, #fff2b8);
+    }
+    .hint{
+      font-size: 12px;
+      color: rgba(255,255,255,.62);
+      margin-top: 6px;
+      line-height:1.5;
+    }
+
+    /* Upload preview */
+    .preview{
+      margin-top:10px;
+      border-radius: 16px;
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(255,255,255,.03);
+      padding: 10px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .preview img{
+      width: 82px; height: 82px;
+      border-radius: 14px;
+      object-fit: cover;
+      border:1px solid rgba(214,178,94,.25);
+      box-shadow: 0 16px 30px rgba(0,0,0,.4);
+      display:none;
+    }
+    .preview .ph{
+      width: 82px; height: 82px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.12);
+      display:grid;
+      place-items:center;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+    }
+
+    /* Gems */
+    .gems{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 860px){
+      .gems{grid-template-columns: repeat(2, minmax(0,1fr))}
+    }
+    .gem{
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.22);
+      padding: 10px;
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .22s ease, border-color .22s ease, background .22s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .gem:hover{
+      transform: translateY(-1px);
+      border-color: rgba(214,178,94,.25);
+      background: rgba(214,178,94,.07);
+    }
+    .gem input{accent-color: var(--gold)}
+    .gem .icon{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      display:grid;
+      place-items:center;
+      flex: 0 0 auto;
+    }
+    .gem .name{
+      font-size: 13px;
+      color: rgba(255,255,255,.88);
+      font-weight: 500;
+      line-height:1.2;
+    }
+    .gem .sub{
+      font-size: 11px;
+      color: rgba(255,255,255,.60);
+      margin-top:2px;
+    }
+
+    /* Submit */
+    .actions{
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      justify-content: flex-end;
+      padding-top: 4px;
+    }
+    .btn{
+      border:0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight: 600;
+      letter-spacing:.2px;
+      cursor:pointer;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, background .18s ease;
+    }
+    .btn-primary{
+      color: #1b1405;
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
+      box-shadow: 0 18px 40px rgba(214,178,94,.22), 0 18px 55px rgba(0,0,0,.55);
+      min-width: 220px;
+    }
+    .btn-primary:hover{
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+    .btn-primary:active{transform: translateY(0px) scale(.99)}
+    .btn-ghost{
+      color: rgba(255,255,255,.85);
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .btn-ghost:hover{
+      transform: translateY(-1px);
+      border-color: rgba(214,178,94,.28);
+      background: rgba(214,178,94,.06);
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 22px;
+      padding: 20px 0 30px;
+      border-top:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.35));
+    }
+    .footer-inner{
+      width:min(1100px, 92vw);
+      margin:0 auto;
+      display:flex;
+      gap: 14px;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      color: rgba(255,255,255,.70);
+      font-size: 13px;
+    }
+    .social{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .iconbtn{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      display:grid;
+      place-items:center;
+      transition: transform .22s ease, border-color .22s ease, background .22s ease;
+      text-decoration:none;
+    }
+    .iconbtn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(214,178,94,.28);
+      background: rgba(214,178,94,.08);
+    }
+    .iconbtn svg{width:18px;height:18px}
+
+    /* Modal */
+    .modal{
+      position: fixed;
+      inset: 0;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+      z-index: 60;
+      padding: 18px;
+    }
+    .modal.show{display:grid; animation: fadeIn .18s ease both;}
+    .modal-card{
+      width: min(520px, 96vw);
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.14);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      box-shadow: 0 30px 90px rgba(0,0,0,.70);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .modal-card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(420px 180px at 20% 0%, rgba(214,178,94,.22), transparent 60%);
+      opacity:.85;
+      pointer-events:none;
+    }
+    .modal-card > *{position:relative}
+    .modal-title{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing:.2px;
+    }
+    .modal-text{color: rgba(255,255,255,.72); margin:8px 0 0; line-height:1.6}
+    .modal-actions{display:flex; justify-content:flex-end; gap:10px; margin-top: 14px}
+
+    /* Animations */
+    @keyframes floatIn{
+      from{opacity:0; transform: translateY(10px) scale(.99)}
+      to{opacity:1; transform: translateY(0) scale(1)}
+    }
+    @keyframes fadeIn{
+      from{opacity:0} to{opacity:1}
+    }
+    @keyframes sweep{
+      0%{transform: translateX(-60%) rotate(20deg)}
+      55%{transform: translateX(30%) rotate(20deg)}
+      100%{transform: translateX(60%) rotate(20deg)}
+    }
+
+    /* Small helpers */
+    .req{color: var(--gold2)}
+    .sr-only{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+		button{
+width:100%;
+padding:16px;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,#000000,#d6b25e,#f3dc8f);
+color:white;
+font-weight:bold;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">
+    <img src="Quality_Beyond_Expectation-removebg-preview(2).png" 
+         alt="Sukhas Jewels Logo">
+</div>
+        <div>
+          <h1>Sukhas Jewels</h1>
+          <small>Luxury • Custom-made • Premium finish</small>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="pill" href="#orderForm" aria-label="Jump to order form">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 7h10M7 12h10M7 17h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Order Form
+        </a>
+        <a class="pill" href="https://wa.me/919173050600" target="_blank" rel="noopener" aria-label="WhatsApp Sukhas Jewels">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M20 11.6a7.9 7.9 0 0 1-11.7 6.9L4 20l1.6-4.2A8 8 0 1 1 20 11.6Z" stroke="currentColor" stroke-width="1.6" opacity=".9"/>
+            <path d="M9.2 8.7c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.3 0 .5-.1.7l-.3.3c-.1.1-.2.3-.1.5.2.7 1.4 2.3 3.2 3 .2.1.4 0 .5-.1l.5-.6c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.4.4.6 0 .8-.4 1.5-1 1.8-.7.3-1.5.3-2.7-.1-3-.9-5.1-3.9-5.4-4.4-.3-.5-1.2-1.6-1.2-3 0-1.3.7-2 1-2.3Z" fill="currentColor" opacity=".9"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h2 class="hero-title">Luxury Custom Jewellery, Tailored to You</h2>
+        <p class="hero-sub">
+          Place a premium custom order with Sukhas Jewels. Provide product details, gold preference, and gemstone selection.
+          Expect polished craftsmanship, secure handling, and professional delivery timelines.
+        </p>
+        <div class="hero-badges" aria-label="Highlights">
+        </div>
+      </div>
+
+      <div id="orderForm" class="form-card">
+        <div class="form-head">
+          <div>
+            <h2>Custom Jewellery Order Form</h2>
+            <p>Fields marked <span class="req">*</span> Enter Your Details Below </p>
+          </div>
+          <div class="shine" aria-hidden="true"></div>
+        </div>
+
+        <form id="customOrderForm" novalidate>
+          <!-- Customer Details -->
+          <fieldset>
+            <legend>Customer Details</legend>
+            <div class="grid">
+              <div class="col-6">
+                <label for="fullName">Full Name <span class="req">*</span></label>
+                <input class="control" id="fullName" name="fullName" type="text" placeholder="e.g., Aisha Patel" required />
+              </div>
+
+              <div class="col-6">
+                <label for="contact">Contact Number <span class="req">*</span></label>
+                <input class="control" id="contact" name="contact" type="tel" inputmode="tel" placeholder="e.g., +91 91730 50600" required />
+              </div>
+
+              <div class="col-12">
+                <label for="address">Full Address <span class="req">*</span></label>
+                <textarea class="control" id="address" name="address" placeholder="House/Flat, Street, Area, City, State, Pincode" required></textarea>
+              </div>
+
+              <div class="col-12">
+                <label for="email">E-mail Address <span class="req">*</span></label>
+                <input class="control" id="email" name="email" type="email" placeholder="e.g., name@example.com" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Order Dates -->
+          <fieldset>
+            <legend>Order Dates</legend>
+            <div class="grid">
+              <div class="col-6">
+                <label for="todayDate">Today’s Date <span class="req">*</span></label>
+                <input class="control" id="todayDate" name="todayDate" type="date" required />
+                <div class="hint">Auto-filled. You can adjust if needed.</div>
+              </div>
+
+              <div class="col-6">
+                <label for="deliveryDate">Expected Delivery Date <span class="req">*</span></label>
+                <input class="control" id="deliveryDate" name="deliveryDate" type="date" required />
+                <div class="hint">Must be <strong>after 5 days</strong> of today’s date.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Product Details -->
+          <fieldset>
+            <legend>Product Details</legend>
+            <div class="grid">
+              <div class="col-12">
+<label>Choose Product <span class="req">*</span></label>
+
+<div style="margin-top:15px; line-height:2.2; columns:2;">
+
+<label><input type="radio" name="product" value="Bengal"> Bengal</label><br>
+<label><input type="radio" name="product" value="Dokiya"> Dokiya</label><br>
+<label><input type="radio" name="product" value="Earings"> Earings</label><br>
+<label><input type="radio" name="product" value="Kadli"> Kadli</label><br>
+<label><input type="radio" name="product" value="Baby Kadli"> Baby Kadli</label><br>
+<label><input type="radio" name="product" value="Kanser"> Kanser</label><br>
+<label>
+<input type="radio" name="product"
+value="Ladies Ring"
+onchange="toggleRingSize()">
+Ladies Ring
+</label>
+<div id="ringSizeBox" style="display:none; margin-top:20px;">
+
+<h3>Select Ring Size</h3>
+
+<img src="Preschool-child-learning-numbers-with-finger-counting-worksheet.jpg"
+style="width:100%;max-width:500px;border-radius:20px;">
+
+<br><br>
+
+<label><input type="radio" name="ringSize" value="1"> 1</label>
+<label><input type="radio" name="ringSize" value="2"> 2</label>
+<label><input type="radio" name="ringSize" value="3"> 3</label>
+<label><input type="radio" name="ringSize" value="4"> 4</label>
+<label><input type="radio" name="ringSize" value="5"> 5</label>
+<label><input type="radio" name="ringSize" value="6"> 6</label>
+<label><input type="radio" name="ringSize" value="7"> 7</label>
+<label><input type="radio" name="ringSize" value="8"> 8</label>
+<label><input type="radio" name="ringSize" value="9"> 9</label>
+<label><input type="radio" name="ringSize" value="10"> 10</label>
+
+</div>
+
+<label>
+<input type="radio" name="product"
+value="Gents Ring"
+onchange="toggleRingSize()">
+Gents Ring
+</label><br>
+<label><input type="radio" name="product" value="Pendant Set"> Pendant Set</label><br>
+<label><input type="radio" name="product" value="Pocha"> Pocha</label><br>
+<label><input type="radio" name="product" value="Antique Set"> Antique Set</label><br>
+<label><input type="radio" name="product" value="Ladies Bracelet"> Ladies Bracelet</label><br>
+<label><input type="radio" name="product" value="Gents Bracelet"> Gents Bracelet</label><br>
+<label><input type="radio" name="product" value="Kada"> Kada</label><br>
+<label><input type="radio" name="product" value="Kidiya Set"> Kidiya Set</label><br>
+<label><input type="radio" name="product" value="Mala"> Mala</label><br>
+<label><input type="radio" name="product" value="Mangal Sutra"> Mangal Sutra</label><br>
+<label><input type="radio" name="product" value="Pendant"> Pendant</label><br>
+<label><input type="radio" name="product" value="Chain"> Chain</label><br>
+<label><input type="radio" name="product" value="Bali"> Bali</label><br>
+<label><input type="radio" name="product" value="Nazariya"> Nazariya</label>
+
+</div>
+</div>
+
+              <div class="col-6">
+                <label for="productImage">Upload Product Image</label>
+                <input class="control" id="productImage" name="productImage" type="file" accept="image/*" />
+                <div class="preview" aria-live="polite">
+                  <div class="ph" id="phBox">Preview</div>
+                  <img id="imgPreview" alt="Uploaded product preview" />
+                  <div>
+                    <div style="font-weight:600; font-size:13px;">Image Preview</div>
+                    <div class="hint" id="fileHint">No image selected.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-4">
+                <label for="weight">Weight of Product (in gm) <span class="req">*</span></label>
+                <div class="unit">
+                  <input class="control" id="weight" name="weight" type="number" min="0" step="0.01" placeholder="e.g., 12.50" required />
+                  <span class="tag">grams</span>
+                </div>
+              </div>
+
+              <div class="col-4">
+                <label>Size (number + unit of Size(inch/no.)) <span class="req">*</span></label>
+                <div class="two">
+                  <input class="control" id="sizeNumber" name="sizeNumber" type="number" min="0" step="1" placeholder="Number" required />
+                  <input class="control" id="sizeCode" name="sizeCode" type="text" maxlength="6" placeholder="Unit" required />
+                </div>
+                <div class="hint">Example: <strong>7</strong> + <strong>ABCDEF</strong></div>
+              </div>
+
+              <div class="col-4">
+                <label for="karat">Gold Karat <span class="req">*</span></label>
+                <select class="control" id="karat" name="karat" required>
+                  <option value="" selected disabled>Select karat</option>
+                  <option value="18K">18K</option>
+                  <option value="22K">22K</option>
+                  <option value="24K">24K</option>
+                </select>
+              </div>
+
+              <div class="col-6">
+                <label for="goldColor">Gold Colour <span class="req">*</span></label>
+                <div class="color-preview">
+                  <span class="swatch" id="goldSwatch" aria-hidden="true"></span>
+                  <select class="control" id="goldColor" name="goldColor" required>
+                    <option value="" selected disabled>Select gold colour</option>
+                    <option value="Yellow Gold">Yellow Gold</option>
+                    <option value="White Gold">White Gold</option>
+                    <option value="Rose Gold">Rose Gold</option>
+                    <option value="Two Tone Gold">Two Tone Gold</option>
+                  </select>
+                </div>
+                <div class="hint">Swatch updates based on your selection.</div>
+              </div>
+
+             <div class="col-6">
+<label>Choose Your Gemstone <span class="req">*</span></label>
+
+<div style="margin-top:15px; line-height:2.2;">
+
+<label><input type="radio" name="gem" value="Natural Diamond"> Natural Diamond</label><br>
+
+<label><input type="radio" name="gem" value="Lab Grown Diamond"> Lab Grown Diamond</label><br>
+
+<label><input type="radio" name="gem" value="CZ Diamond"> CZ Diamond</label><br>
+
+<label><input type="radio" name="gem" value="Ruby"> Ruby</label><br>
+
+<label><input type="radio" name="gem" value="Emerald"> Emerald</label><br>
+
+<label><input type="radio" name="gem" value="Sapphire"> Sapphire</label><br>
+
+<label><input type="radio" name="gem" value="Pearl"> Pearl</label><br>
+
+<label><input type="radio" name="gem" value="Opal"> Opal</label>
+
+</div>
+</div>		<button type="submit">Place Your Order</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:600; color:rgba(255,255,255,.86)">Shop Contact: <span style="color:var(--gold2)">9173050600</span></div>
+        <div style="margin-top:4px;">© <span id="year"></span> Sukhas Jewels. All rights reserved.</div>
+      </div>
+
+      <div class="social">
+        <a class="iconbtn" href="https://wa.me/919173050600" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M20 11.6a7.9 7.9 0 0 1-11.7 6.9L4 20l1.6-4.2A8 8 0 1 1 20 11.6Z" stroke="currentColor" stroke-width="1.6" opacity=".9"/>
+            <path d="M9.2 8.7c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.3 0 .5-.1.7l-.3.3c-.1.1-.2.3-.1.5.2.7 1.4 2.3 3.2 3 .2.1.4 0 .5-.1l.5-.6c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.4.4.6 0 .8-.4 1.5-1 1.8-.7.3-1.5.3-2.7-.1-3-.9-5.1-3.9-5.4-4.4-.3-.5-1.2-1.6-1.2-3 0-1.3.7-2 1-2.3Z" fill="currentColor" opacity=".9"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modalTitle">Order Submitted Successfully</h3>
+      <p class="modal-text" id="modalText">
+        Thank you for your custom order. Our team will contact you shortly to confirm design details and pricing.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="closeModalBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+function toggleRingSize(){
+
+const selected =
+document.querySelector('input[name="product"]:checked');
+
+const ringBox =
+document.getElementById("ringSizeBox");
+
+if(
+selected &&
+(
+selected.value==="Ladies Ring" ||
+selected.value==="Gents Ring"
+)
+){
+ringBox.style.display="block";
+}else{
+ringBox.style.display="none";
+}
+
+}
+    // Helpers
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+
+    // Year
+    $("#year").textContent = new Date().getFullYear();
+
+    // Date logic: today auto-filled, expected delivery min = today + 5 days
+    const todayInput = $("#todayDate");
+    const deliveryInput = $("#deliveryDate");
+
+    function toISODate(d){
+      const x = new Date(d);
+      x.setMinutes(x.getMinutes() - x.getTimezoneOffset());
+      return x.toISOString().slice(0,10);
+    }
+    function addDays(date, days){
+      const d = new Date(date);
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+    function syncDeliveryMin(){
+      const base = todayInput.value ? new Date(todayInput.value) : new Date();
+      const min = addDays(base, 5);
+
+      deliveryInput.min = toISODate(min);
+
+      // If empty or invalid (< min), set to min for convenience
+      if(!deliveryInput.value || new Date(deliveryInput.value) < min){
+        deliveryInput.value = toISODate(min);
+      }
+    }
+
+    // init
+    todayInput.value = toISODate(new Date());
+    syncDeliveryMin();
+    todayInput.addEventListener("change", syncDeliveryMin);
+
+    // Gold colour swatch
+    const goldColor = $("#goldColor");
+    const swatch = $("#goldSwatch");
+    const swatches = {
+      "Yellow Gold": "linear-gradient(145deg, #d6b25e, #fff2b8)",
+      "White Gold":  "linear-gradient(145deg, #e8e8ea, #ffffff)",
+      "Rose Gold":   "linear-gradient(145deg, #d89a86, #ffd1c5)",
+      "Two Tone Gold": "linear-gradient(145deg, #d6b25e 0 50%, #e9e9ec 50% 100%)"
+    };
+    goldColor.addEventListener("change", () => {
+      const v = goldColor.value;
+      swatch.style.background = swatches[v] || swatches["Yellow Gold"];
+    });
+
+    // Upload preview
+    const fileInput = $("#productImage");
+    const imgPreview = $("#imgPreview");
+    const phBox = $("#phBox");
+    const fileHint = $("#fileHint");
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files && fileInput.files[0];
+      if(!file){
+        imgPreview.style.display = "none";
+        phBox.style.display = "grid";
+        fileHint.textContent = "No image selected.";
+        return;
+      }
+      fileHint.textContent = `${file.name} • ${(file.size/1024).toFixed(1)} KB`;
+      const url = URL.createObjectURL(file);
+      imgPreview.src = url;
+      imgPreview.style.display = "block";
+      phBox.style.display = "none";
+      imgPreview.onload = () => URL.revokeObjectURL(url);
+    });
+
+    // Size code: enforce A–Z only and uppercase, max 6
+    const sizeCode = $("#sizeCode");
+    sizeCode.addEventListener("input", () => {
+      sizeCode.value = sizeCode.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0,6);
+    });
+
+    // Custom gem toggles description box
+    const customGem = $("#customGem");
+    const customGemBox = $("#customGemBox");
+    const customGemDesc = $("#customGemDesc");
+
+    function syncCustomGem(){
+      const on = customGem.checked;
+      customGemBox.style.display = on ? "block" : "none";
+      customGemDesc.required = on;
+      if(!on) customGemDesc.value = "";
+    }
+    customGem.addEventListener("change", syncCustomGem);
+
+    // Modal controls
+    const modal = $("#successModal");
+    const closeModalBtn = $("#closeModalBtn");
+
+    function openModal(){
+      modal.classList.add("show");
+      closeModalBtn.focus();
+    }
+    function closeModal(){
+      modal.classList.remove("show");
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if(e.target === modal) closeModal();
+    });
+    window.addEventListener("keydown", (e) => {
+      if(e.key === "Escape" && modal.classList.contains("show")) closeModal();
+    });
+
+    // Form validation + success popup
+    const form = $("#customOrderForm");
+
+    function selectedProducts(){
+      const sel = $("#products");
+      return [...sel.selectedOptions].map(o => o.value);
+    }
+    function selectedGems(){
+const selected = $('input[name="gem"]:checked');
+return selected ? [selected.value] : [];
+}
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      // basic HTML constraints
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+
+      // extra rules:
+      // 1) At least one product selected
+      const prods = selectedProducts();
+      if(prods.length === 0){
+        $("#products").focus();
+        alert("Please select at least one product.");
+        return;
+      }
+
+      // 2) Delivery date >= today + 5
+      const base = new Date(todayInput.value);
+      const min = addDays(base, 5);
+      const chosen = new Date(deliveryInput.value);
+      if(chosen < min){
+        deliveryInput.focus();
+        alert("Expected Delivery Date must be after 5 days of Today's Date.");
+        syncDeliveryMin();
+        return;
+      }
+
+      // 3) At least one gem
+      const gems = selectedGems();
+      if(gems.length === 0){
+        alert("Please select at least one gem option.");
+        return;
+      }
+
+      // 4) If custom gem selected, description required
+      if(customGem.checked && !customGemDesc.value.trim()){
+        customGemDesc.focus();
+        alert("Please describe your Custom Gem selection.");
+        return;
+      }
+
+      // Success (demo)
+      const name = $("#fullName").value.trim();
+      $("#modalText").textContent =
+        `Thank you${name ? ", " + name : ""}. Your custom order request has been submitted. Our team will contact you shortly to confirm design details and pricing.`;
+
+      openModal();
+
+      // Optionally clear form after success:
+      // form.reset();
+      // imgPreview.style.display="none"; phBox.style.display="grid"; fileHint.textContent="No image selected.";
+      // swatch.style.background = swatches["Yellow Gold"];
+      // todayInput.value = toISODate(new Date()); syncDeliveryMin(); syncCustomGem();
+    });
+
+    // Initialize swatch and custom box
+    swatch.style.background = swatches["Yellow Gold"];
+    syncCustomGem();
+document.querySelector("form").addEventListener("submit", function(e){
+e.preventDefault();
+document.getElementById("submitPopup").style.display="block";
+});
+
+function goBack(){
+document.getElementById("submitPopup").style.display="none";
+}
+
+function nextStep(){
+alert("Proceeding to next step...");
+}
+  </script>
+<div id="submitPopup" style="
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#111;
+padding:40px;
+border-radius:20px;
+width:400px;
+text-align:center;
+box-shadow:0 0 30px gold;
+z-index:9999;
+">
+
+<h2 style="color:gold;">Order Submitted</h2>
+<p style="color:white;">Choose next action</p>
+
+<button onclick="goBack()">Back</button>
+<br><br>
+<button onclick="nextStep()">Next Step</button>
+
+</div>
+</body>
+</html>
